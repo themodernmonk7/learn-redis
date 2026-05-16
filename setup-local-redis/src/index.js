@@ -7,7 +7,7 @@ const app = express();
 const redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379');
 
 app.get('/redis', async (req, res) => {
-  const reply = await redis.ping;
+  const reply = await redis.ping();
   console.log(reply);
   res.json({ redis: reply });
 });
